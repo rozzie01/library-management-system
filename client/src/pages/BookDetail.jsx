@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import axios from 'axios'
+import AddToListButton from '../components/AddToListButton.jsx'
 
 export default function BookDetail() {
   const { id } = useParams() // the ":id" part of /books/:id, always text
@@ -73,7 +74,11 @@ export default function BookDetail() {
             {available ? 'Available to borrow' : 'All copies borrowed'}
           </span>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl border bg-white p-4 text-sm">
+          <div className="mt-4">
+            <AddToListButton book={book} />
+          </div>
+
+           <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl border bg-white p-4 text-sm">
             <div>
               <dt className="text-slate-500">Genre</dt>
               <dd className="font-medium">{book.genre?.name ?? 'Uncategorised'}</dd>
