@@ -46,16 +46,27 @@ model Genre {
 }
 
 model Book {
-  id              Int      @id @default(autoincrement())
+  id              Int             @id @default(autoincrement())
   title           String
   author          String
-  isbn            String   @unique
-  totalCopies     Int      @default(1)
-  availableCopies Int      @default(1)
+  isbn            String          @unique
+  totalCopies     Int             @default(1)
+  availableCopies Int             @default(1)
   genreId         Int
-  genre           Genre    @relation(fields: [genreId], references: [id])
+  genre           Genre           @relation(fields: [genreId], references: [id])
   reviews         Review[]
   borrowRequests  BorrowRequest[]
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  bookId    Int
+  userId    Int
+  book      Book     @relation(fields: [bookId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model BorrowRequest {
@@ -76,7 +87,7 @@ model BorrowRequest {
 model Space {
   id       Int       @id @default(autoincrement())
   name     String    @unique
-  capacity Int       @default(1)
+  capacity Int
   bookings Booking[]
 }
 
@@ -84,21 +95,13 @@ model Booking {
   id        Int           @id @default(autoincrement())
   userId    Int
   spaceId   Int
-  startTime DateTime
-  endTime   DateTime
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
   status    BookingStatus @default(CONFIRMED)
   createdAt DateTime      @default(now())
   user      User          @relation(fields: [userId], references: [id])
   space     Space         @relation(fields: [spaceId], references: [id])
-}
 
-model Review {
-  id        Int      @id @default(autoincrement())
-  rating    Int
-  comment   String?
-  createdAt DateTime @default(now())
-  bookId    Int
-  userId    Int
-  book      Book     @relation(fields: [bookId], references: [id])
-  user      User     @relation(fields: [userId], references: [id])
+  @@index([spaceId, date])
 }
