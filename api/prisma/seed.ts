@@ -61,7 +61,21 @@ async function main() {
     });
   }
 
-  // 3. Create (or refresh) the librarian account
+  // 3. Study spaces (they get ids 1, 2, 3 on an empty table, matching the booking form)
+  const spaces = [
+    { name: 'Room A', capacity: 4 },
+    { name: 'Room B', capacity: 6 },
+    { name: 'Quiet Study Pod', capacity: 1 },
+  ];
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { capacity: space.capacity },
+      create: space,
+    });
+  }
+
+  // 4. Create (or refresh) the librarian account
   const librarianPassword = process.env.SEED_LIBRARIAN_PASSWORD;
   if (!librarianPassword) {
     throw new Error('Set SEED_LIBRARIAN_PASSWORD in .env before seeding');
@@ -78,7 +92,7 @@ async function main() {
     },
   });
 
-  console.log('Seeded 4 genres, 16 books and 1 librarian');
+  console.log('Seeded 4 genres, 16 books, 3 study spaces and 1 librarian');
 }
 
 main()
