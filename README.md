@@ -23,3 +23,30 @@ Embedding means copying data inside another record. This can make sense in a doc
 ## Prisma vs a Document Database
 
 In Prisma, I had to describe the shape of my data and the links between tables first. For example, a Review must point to a real Book and a real User, and the database refuses anything else. In a document database like MongoDB, I would normally nest or copy the data, and the database would not stop me from saving mistakes. It felt stricter at the start, but it protects the data later.
+
+## Getting Started
+
+### 1. Environment variables
+
+The API reads its settings from `api/.env`, which is **not** committed because it holds secrets.
+A template is provided in `api/.env.example`:
+
+```
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+JWT_SECRET="replace-with-a-long-random-string"
+SEED_LIBRARIAN_PASSWORD="replace-with-a-strong-password"
+```
+
+1. `cd api`
+2. `cp .env.example .env`
+3. Replace each placeholder with your own value. `DATABASE_URL` is the connection string of your
+   hosted PostgreSQL database (for example from Neon).
+
+### 2. Create the tables and sample data
+
+```bash
+npm install
+npx prisma migrate dev
+npx prisma db seed
+npm run start:dev
+```
